@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://bvvijpeijcaov"]
+
+[ext_resource type="Script" uid="uid://cnmokpeyp2mni" path="res://scripts/mob.gd" id="1_76nwg"]
+[ext_resource type="Texture2D" uid="uid://doso2u4tv65pe" path="res://assets/art/mobJumpD01.png" id="2_4rks6"]
+[ext_resource type="Texture2D" uid="uid://d37ht1ahroeck" path="res://assets/art/MobJumpD02.png" id="3_pa1bh"]
+[ext_resource type="Texture2D" uid="uid://c1pgpba68o424" path="res://assets/art/mobRoll01.png" id="4_0toaa"]
+[ext_resource type="Texture2D" uid="uid://nj2pevtlaaqb" path="res://assets/art/mobRoll02.png" id="5_1iq5y"]
+[ext_resource type="Texture2D" uid="uid://bmll5j2ll8v7c" path="res://assets/art/mobWalk01.png" id="8_cyg23"]
+[ext_resource type="Texture2D" uid="uid://cehnrre666td3" path="res://assets/art/mobWalk02.png" id="9_p6nk7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w8815"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4rks6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pa1bh")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0toaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1iq5y")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_cyg23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_p6nk7")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w4y35"]
+radius = 25.3333
+height = 58.6667
+
+[node name="Mob" type="RigidBody2D" groups=["mobs"]]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_76nwg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1.19209e-07, -1)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_w8815")
+animation = &"jump"
+speed_scale = 0.5
+offset = Vector2(-5.72205e-06, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.75, 0.75)
+shape = SubResource("CapsuleShape2D_w4y35")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(1, 2)
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3 uid="uid://dranbnwpqkvyu"]
+
+[ext_resource type="Script" uid="uid://kq0q7phnmic" path="res://scripts/scatter_bulb_object.gd" id="1_7130k"]
+[ext_resource type="Texture2D" uid="uid://d32mgtxe5pgfi" path="res://assets/ScatterBulb.png" id="1_bs7uw"]
+
+[sub_resource type="Animation" id="Animation_f4swr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_u4v07"]
+resource_name = "flicker"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.407843), Color(1, 1, 1, 0.407843), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_58dgu"]
+_data = {
+&"RESET": SubResource("Animation_f4swr"),
+&"flicker": SubResource("Animation_u4v07")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7aqa8"]
+
+[node name="ScatterBulbObject" type="Area2D"]
+script = ExtResource("1_7130k")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_bs7uw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_58dgu")
+}
+autoplay = "flicker"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_7aqa8")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

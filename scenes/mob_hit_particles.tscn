@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://csfcpmdscpuqh"]
+
+[node name="MobHitParticles" type="GPUParticles2D"]
+amount = 60
+preprocess = 1.6
+explosiveness = 1.0
+trail_sections = 60
